@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -8,7 +9,22 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  if (kIsWeb) {
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: 'AIzaSyDTuon15q_HKV' 'N6GP2KWBDV3B93fcxINBY',
+        authDomain: 'ksk-law-office.firebaseapp.com',
+        projectId: 'ksk-law-office',
+        storageBucket: 'ksk-law-office.firebasestorage.app',
+        messagingSenderId: '427585767093',
+        appId: '1:427585767093:web:8b60f60eb41e4d56b320fc',
+        measurementId: 'G-GVNHH5Z0F8',
+      ),
+    );
+  } else {
+    // Preserve the existing Android Firebase configuration.
+    await Firebase.initializeApp();
+  }
   await OfficeData.load();
   runApp(const KskLawOfficeApp());
 }
